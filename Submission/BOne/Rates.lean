@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Keep the fine time and space exponents on the grid through the caller.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.DigitBudget
 import Submission.Word3.Growth
@@ -19,8 +23,8 @@ def billSpace := gridSpace+2
 
 theorem both_rates :
     unit ≤ billTime ∧ billSpace ≤ billTime ∧
-    billTime * 1000000 ≤ (unit-2)*1815797 ∧
-    billSpace * 1000000 ≤ (unit-2)*1628824 ∧
+    billTime * 219999999999999998 ≤ (unit-2)*399427219230399272 ∧
+    billSpace * 219999999999999998 ≤ (unit-2)*358232753293437582 ∧
     billTime * 10000 ≤ (unit-2)*18158 ∧
     billSpace * 100000 ≤ (unit-2)*162883 := by decide
 

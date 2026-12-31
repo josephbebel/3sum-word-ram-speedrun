@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Align the integer exponents before matching the dispatch bounds.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.UniformCeiling
 import Submission.BOne.TapeReplace
@@ -46,6 +50,10 @@ theorem run (h : Admissible x (n+2) (κ+3) w) :
       s ≤ A.size n ∧ t ≤ A.time n := by
   rw [result,dif_pos h,A.size_eq,A.time_eq]
   obtain ⟨s,t,r,u,_,_,ht,hs⟩ := (A.checked _ _ h).choose_spec
+  -- Align exponents before matching the powers in the dispatch guarantee.
+  rw [show (219999999999999998 : ℕ) = Budget.unit from rfl] at ht hs
+  rw [show (399427219230399272 : ℕ) = Budget.time from rfl] at ht
+  rw [show (358232753293437582 : ℕ) = Budget.space from rfl] at hs
   refine ⟨s,t,r,u,Budget.dominate hs,?_⟩
   exact (show t ≤ Word3.total (n+2) s t from Nat.le_add_right ..).trans (Budget.dominate ht)
 

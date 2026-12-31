@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Keep the fine time and space exponents on the grid through the caller.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SolveSheets
 
@@ -63,7 +67,7 @@ theorem RankInput.explicit (h : RankInput) (κ w : ℕ) (hk : 0 < κ) :
         ∃ y s t, Completion c n d x y s t ∧ x.Rows y ∧
           limit n d ≤ 2^(((n+2).log2+1)*d) ∧
           total n s t^10000 ≤ C*(n+2)^18158 ∧ s^100000 ≤ C*(n+2)^162883 ∧
-          total n s t^1000000 ≤ C*(n+2)^1815797 ∧ s^1000000 ≤ C*(n+2)^1628824 ∧
+          total n s t^219999999999999998 ≤ C*(n+2)^399427219230399272 ∧ s^219999999999999998 ≤ C*(n+2)^358232753293437582 ∧
           (0 < n → (total n s t : ℝ) ≤ A*(n:ℝ)^((18158:ℝ)/10000) ∧
                     (s:ℝ) ≤ B*(n:ℝ)^((162883:ℝ)/100000)) := by
   obtain ⟨p,hp,m,k,T,⟨D⟩⟩ := h.devices κ w hk

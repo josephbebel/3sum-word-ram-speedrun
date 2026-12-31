@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold to pass from sizes to counts.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialBounds
 import Submission.BOne.TailScores
@@ -33,7 +37,7 @@ theorem spatial {u v h y z w : ℕ} (hk : 0 < k) (hbits : 3*(l+n) ≤ k)
   rw [Nat.mul_comm 2 n,pow_add,pow_mul,pow_two] at hz
   exact expanded hk hv (mul_bound (mul_bound hh hw) hu) hu hbits hn hn' hl hz
 
-theorem cover_counts {u v h y z w : ℕ} (hp : 1 < p) (hb : 400000000 ≤ digits p)
+theorem cover_counts {u v h y z w : ℕ} (hp : 1 < p) (hb : 400000000000000000 ≤ digits p)
     (hm : 0 < m) (hs : 0 < s)
     (hw : w ≤ volume (wordBits+1) (length p m))
     (hu : u = p^(siteBits*m))
@@ -85,7 +89,7 @@ variable (D : Input (H p m) (E p m) (U p m) C s)
 
 def shifts := Screen.selected B.book B.closed D e ell h u
 
-theorem joined (hp : 400000000 ≤ digits p) (hm : 0 < m) (hs : 0 < s) :
+theorem joined (hp : 400000000000000000 ≤ digits p) (hm : 0 < m) (hs : 0 < s) :
     let P := B.shifts D e ell h u
     let k := length p m*s
     let y := (chosen B.book (B.Active s) D P).card

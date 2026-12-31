@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the final execution.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.AllInputs
 import Submission.BOne.PlannedRead
@@ -96,7 +100,7 @@ theorem front_capacity (n : ℕ) :
     X^s ≤ volume memBits K ∧ suffixSize ≤ volume memBits K ∧
       batches*X^s ≤ volume timeBits K ∧ batches*suffixSize ≤ volume timeBits K ∧
       R^s ≤ volume timeBits K := by
-  have hp : 400000000 ≤ digits p := le_trans (by decide) T.size
+  have hp : 400000000000000000 ≤ digits p := le_trans (by decide) T.size
   rw [A.scored,(split_powers 0 (A.frontNo n)).2.2]
   exact front_budget (T.design.column_size hp) (score_size hp _) _
 

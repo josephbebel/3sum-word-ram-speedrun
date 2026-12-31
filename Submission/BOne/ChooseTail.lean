@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Propagate the prime size through selection of the tail map.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TailCheck
 
@@ -34,7 +38,7 @@ def selectedT {n : ℕ} (D : Seven.Data p m n) := partialTail T D (tailRows m n)
 theorem tail_eq {n : ℕ} (D : Seven.Data p m n) :
     paintTail (Emitter.frontOnly T D) (selectedT T D) = T.maps D := rfl
 
-theorem tail_check (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem tail_check (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x)))
@@ -48,7 +52,7 @@ theorem tail_check (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < 
     big hm (fun y => hn (π y)) (h.pull e) (k.pull e)
     (fun y => large (π y)) (gain.pull e) (hr.pull e) (e.nat hi) hj
 
-theorem tail_schedule (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem tail_schedule (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x))) :
@@ -68,7 +72,7 @@ theorem tail_schedule (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0
 def tailSpace (p m : ℕ) (s : X → ℕ) :=
   jobSpace (twice (Join.work p m s)) (fun x => tailRows m (s x))
 
-theorem select_tail (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem select_tail (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x))) :

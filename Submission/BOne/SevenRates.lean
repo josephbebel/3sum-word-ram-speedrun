@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Assemble the moments of the seven affine orbits for eleven positions.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.MomentBounds
 import Mathlib.Algebra.BigOperators.Fin
@@ -7,7 +11,8 @@ import Mathlib.Tactic.FinCases
 rates. Both signs and both sorts of shift have the same histogram. -/
 noncomputable section
 set_option autoImplicit false
-set_option exponentiation.threshold 2000000
+set_option maxRecDepth 32768
+set_option maxHeartbeats 5000000
 namespace BOne.Seven
 open Finset
 open scoped BigOperators
@@ -18,9 +23,9 @@ theorem base_pos (p : Bool) : 0 < base p := by cases p <;> norm_num [base]
 theorem weight_eq (p : Bool) (a b : Pattern) (r : S) :
     (weight p (cross a b r) : ℝ) = (scale p : ℝ) * (base p)^cross a b r := by
   cases p
-  · have e : weight false (cross a b r) * 2^cross a b r = 16 :=
-      Nat.div_mul_cancel (pow_dvd_pow 2 (num_le _ _ _) : 2^cross a b r ∣ 2^4)
-    have w : (weight false (cross a b r):ℝ) * 2^cross a b r = 16 := by exact_mod_cast e
+  · have e : weight false (cross a b r) * 2^cross a b r = 64 :=
+      Nat.div_mul_cancel (pow_dvd_pow 2 (num_le _ _ _) : 2^cross a b r ∣ 2^6)
+    have w : (weight false (cross a b r):ℝ) * 2^cross a b r = 64 := by exact_mod_cast e
     rw [base,scale]
     simp only [Bool.false_eq_true,ite_false,Nat.cast_ofNat,div_pow,one_pow,←mul_div_assoc,
       mul_one]
@@ -30,7 +35,7 @@ theorem weight_eq (p : Bool) (a b : Pattern) (r : S) :
 theorem same_avg (p : Bool) (a : Pattern) :
     (𝔼 r : S, base p^cross a a r) = rate true p a.1 := by
   have h : (∑ r, (weight p (cross a a r):ℝ)) * (den true p a.1:ℝ) =
-      7 * (scale p:ℝ) * (num true p a.1:ℝ) := by exact_mod_cast same p a
+      11 * (scale p:ℝ) * (num true p a.1:ℝ) := by exact_mod_cast same p a
   simp_rw [weight_eq,←mul_sum] at h
   rw [Fintype.expect_eq_sum_div_card,slots,rate]
   have hs : 0 < (scale p:ℝ) := by cases p <;>norm_num [scale]
@@ -59,49 +64,62 @@ theorem changed_avg (p : Bool) (a : Pattern) (r : S) :
   linear_combination h
 
 theorem product_family (f : Kind → ℝ) :
-    ∏ a : Pattern, f a.1 = (∏ i : Kind, f i)^7 := by
+    ∏ a : Pattern, f a.1 = (∏ i : Kind, f i)^11 := by
   rw [Fintype.prod_prod_type]
   simp only [prod_const,card_univ,slots,prod_pow]
 
-theorem product_four (a b c d : ℝ) :
-    (∏ i : Kind, bySize a b c d i) = a*b^3*c^2*d^2 := by
-  simp [Kind,Fin.prod_univ_succ,bySize]
+theorem product_orbits (a b c d e f g : ℝ) :
+    (∏ i : Kind, byOrbit a b c d e f g i) = a^5 * b^10 * c^10 * d^2 * e^10 * f^5 * g^2 := by
+  simp [Kind, Fin.prod_univ_succ, byOrbit]
   ring
 
-private theorem table_pow (f : Kind → ℝ) (a b c d : ℕ) (i : Kind) :
-    f (bySize (0:Kind) 1 4 6 i) ^ bySize a b c d i =
-      bySize (f 0 ^ a) (f 1 ^ b) (f 4 ^ c) (f 6 ^ d) i := by
+private def first : Kind → Kind := byOrbit 0 5 15 25 27 37 42
+
+private theorem apply_first (f : Kind → ℝ) (i : Kind) :
+    f (first i) = byOrbit (f 0) (f 5) (f 15) (f 25) (f 27) (f 37) (f 42) i := by
   fin_cases i <;> rfl
 
+/-- Conditional moments are constant within each affine orbit. -/
 theorem type_rate (u v : Bool) (i : Kind) :
     rate u v i ^ per i =
-    bySize (rate u v 0^955410) (rate u v 1^1097360)
-      (rate u v 4^996240) (rate u v 6^668460) i := by
-  have h (a : Kind) : ∀ b : Kind, bySize 0 1 4 6 a = b.val →
-      ∀ u v : Bool, num u v a = num u v b ∧ den u v a = den u v b := by
-    revert a;decide +kernel
-  let g := bySize (0:Kind) 1 4 6 i
-  have hg : bySize 0 1 4 6 i = g.val := by
-    unfold g;revert i;decide +kernel
-  obtain ⟨hn,hd⟩ := h i g hg u v
-  rw [rate,hn,hd]
-  change rate u v g ^ per i = _
-  exact table_pow (rate u v) 955410 1097360 996240 668460 i
+    byOrbit (rate u v 0 ^ 57503841650290)
+      (rate u v 5 ^ 70001446817859)
+      (rate u v 15 ^ 151699149772243)
+      (rate u v 25 ^ 246812003643378)
+      (rate u v 27 ^ 5993631296399)
+      (rate u v 37 ^ 5993631296399)
+      (rate u v 42 ^ 68001605894081) i := by
+  have same : ∀ (a b : Bool) (j : Kind),
+      num a b j = num a b (first j) ∧ den a b j = den a b (first j) ∧
+        per j = per (first j) := by decide +kernel
+  obtain ⟨hn, hd, hp⟩ := same u v i
+  have hr : rate u v i = rate u v (first i) := by rw [rate, hn, hd]; rfl
+  rw [hr, hp]
+  exact apply_first (fun j => rate u v j ^ per j) i
 
 theorem product_bound (u v : Bool) (k : ℕ) :
     (∏ i : Pattern, rate u v i.1 ^ counts k i) ≤
-      ((2:ℝ)^exponent u v)^(21*k) := by
+      ((2:ℝ)^exponent u v)^(11*k) := by
   have e : (∏ i : Pattern, rate u v i.1 ^ counts k i) =
-      (rate u v 0 ^ 318470 * rate u v 1 ^ 1097360 * rate u v 4 ^ 664160 *
-        rate u v 6 ^ 445640)^(21*k) := by
-    simp only [counts,pow_mul,prod_pow]
+      (rate u v 0 ^ 287519208251450 *
+      rate u v 5 ^ 700014468178590 *
+      rate u v 15 ^ 1516991497722430 *
+      rate u v 25 ^ 493624007286756 *
+      rate u v 27 ^ 59936312963990 *
+      rate u v 37 ^ 29968156481995 *
+      rate u v 42 ^ 136003211788162)^(11*k) := by
+    simp only [counts, pow_mul, prod_pow]
     rw [product_family (fun i => rate u v i ^ per i)]
-    simp_rw [type_rate,product_four]
+    simp_rw [type_rate, product_orbits]
     congr 1
-    simp only [mul_pow,←pow_mul]
+    simp only [mul_pow, ←pow_mul]
   rw [e]
-  exact pow_le_pow_left₀ (mul_nonneg (mul_nonneg (mul_nonneg
-    (pow_nonneg (rate_nn ..) _) (pow_nonneg (rate_nn ..) _))
-    (pow_nonneg (rate_nn ..) _)) (pow_nonneg (rate_nn ..) _)) (unit_rate u v) _
+  exact pow_le_pow_left₀ (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg (rate_nn ..) _)
+      (pow_nonneg (rate_nn ..) _))
+      (pow_nonneg (rate_nn ..) _))
+      (pow_nonneg (rate_nn ..) _))
+      (pow_nonneg (rate_nn ..) _))
+      (pow_nonneg (rate_nn ..) _))
+      (pow_nonneg (rate_nn ..) _)) (unit_rate u v) _
 
 end BOne.Seven

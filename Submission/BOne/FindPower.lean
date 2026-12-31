@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Bound the larger grid reserve directly by the fitted prime width.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.FindCosts
 
@@ -27,8 +31,16 @@ theorem work_small : words u.n ≤ u.z^(Dims.reserve+1+1+1) := by
   have he : bits u.n ≤ 6*u.z^2 := by
     have a := Nat.log2_le_self u.z
     have b : u.z.log2+1 ≤ 2*u.z := by omega
+    -- Bound the reserve from the prime width. The fixed lower bound in
+    -- GridCost.zbig covers the small constants but no longer covers the grid.
+    have wide : BOne.Dims.reserve+2 ≤ Seven.digits p :=
+      le_trans (by decide) h.width
+    have span : Seven.digits p ≤ Seven.length p m*u.copies :=
+      (Nat.le_mul_of_pos_left _ h.mpos).trans (Nat.le_mul_of_pos_right _ h.spos)
+    have fits : BOne.Dims.reserve+2 ≤ u.z :=
+      (wide.trans span).trans (Nat.lt_two_pow_self.le)
     have c : BOne.Dims.reserve+2 ≤ 3*u.z :=
-      (by decide : BOne.Dims.reserve+2 ≤ 3*100000000).trans (Nat.mul_le_mul_left 3 big)
+      fits.trans (Nat.le_mul_of_pos_left _ (by decide))
     apply h.digits_le.trans
     exact (Nat.mul_le_mul b c).trans_eq (by rw [Nat.mul_mul_mul_comm,Nat.pow_two])
   have lo : u.n ≤ u.z^BOne.Dims.reserve := u.fitted.enough

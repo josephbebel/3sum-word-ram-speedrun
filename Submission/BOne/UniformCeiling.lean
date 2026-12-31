@@ -1,7 +1,11 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Keep the fine time and space exponents on the grid through the caller.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.RankToRAM
 
-/-! Round one millionth of an input bit length up to a whole digit.
+/-! Round the input bit length up on the grid with denominator unit − 2.
 This gives computable integral reset lengths even when a child run
 is specified by an existential workspace bound. -/
 noncomputable section
@@ -14,9 +18,9 @@ open Word3 Word3.Ram BOne.Arrays
 variable {κ w : ℕ}
 
 namespace Budget
-abbrev unit := 1000000
-abbrev time := 1815797
-abbrev space := 1628824
+abbrev unit := 219999999999999998
+abbrev time := 399427219230399272
+abbrev space := 358232753293437582
 def units (n : ℕ) := Nat.clog 2 (n+4)
 def many (n : ℕ) := units n / unit + 1
 def size (n : ℕ) := 2^many n

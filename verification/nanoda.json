@@ -1,0 +1,51 @@
+{
+  "revision": "Prepared for Joseph Bebel with OpenAI Codex in December 2026 for integer 3SUM with eleven-position masks.",
+  "scope": "Local Nanoda verification of the export rooted at both theorems",
+  "theorems": [
+    "Race.bound",
+    "Race.improves"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "export_bytes": 873033427,
+  "export_sha256": "47e1a9b778cc63d77f4b3867813804302af31a87f4ee573cf7e7a54cfd82e032",
+  "module_digest": "f587d154f8a9f76b6c3bf4be1d0c579bac7574adc549b583af8774dbc01c406a",
+  "nanoda_source": "https://github.com/ammkrn/nanoda_lib/tree/8de7e0c4ed3052745a7f8725164efd9e76d84c56",
+  "lean4export_source": "https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "exporter_version": "3.1.0",
+  "nanoda_commit": "8de7e0c4ed3052745a7f8725164efd9e76d84c56",
+  "nanoda_sha256": "c755796d986d93710676db52440d6d9157b6a278ddf0ef113a232c4d3ad9fb6e",
+  "lean4export_commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "lean4export_sha256": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5",
+  "config": {
+    "export_file_path": "audit.ndjson",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_axioms": false,
+    "print_success_message": true,
+    "num_threads": 4,
+    "stack_size_bytes": 268435456
+  },
+  "result": "Checked 88966 declarations with no errors",
+  "local_resources": {
+    "export": {
+      "exit_code": 0,
+      "wall_time": "1:26.04",
+      "maximum_rss_kib": 7911820
+    },
+    "nanoda": {
+      "exit_code": 0,
+      "wall_time": "1:57.43",
+      "maximum_rss_kib": 2176564
+    }
+  }
+}

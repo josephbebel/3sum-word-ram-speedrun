@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use base eleven and reserve four binary digits for ceiling costs.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SplitSizes
 import Submission.BOne.Absorb
@@ -63,7 +67,7 @@ theorem make_stock [Fact p.Prime] (hl : tagBits ≤ digits p)
     (hj : 0 < J) (hs : Slack J (length p m)) : Nonempty (Stock p m J) := by
   have hp : 1 < p := (Fact.out : p.Prime).one_lt
   let k := length p m
-  have hk : 3 ≤ k := by have h := hs.large;unfold k;omega
+  have hk : 4 ≤ k := by have h := hs.large;unfold k;omega
   let e := split_space hp hl hj hs.large
   have hh : Fintype.card (Groups k) = width*k := Fintype.card_fin _
   have hN : 0 < Fintype.card (Groups k) := hh.symm ▸ Nat.mul_pos (by decide) (by omega)
@@ -89,7 +93,7 @@ theorem make_stock [Fact p.Prime] (hl : tagBits ≤ digits p)
   have hhole : holes L ≤ volume (maskBits+betaBits+3) k := by
     have ht : Fintype.card (Tags p m) ≤ volume (tagBits+1) k :=
       (tag_range hp hl m).2.trans (Nat.pow_le_pow_right (by decide)
-        (show tagBits*k + 3 ≤ (tagBits+1)*k by rw [Nat.add_mul];omega))
+        (show tagBits*k + 4 ≤ (tagBits+1)*k by rw [Nat.add_mul];omega))
     have hg : Fintype.card (Space J k) ≤ volume (shiftBits+1) k :=
       (space_range hj hs.large).2
     refine hu.trans ((Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul_right _

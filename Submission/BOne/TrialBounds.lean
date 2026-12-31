@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Balance the right probes, the two expansion costs and the grouped product.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Stock
 
@@ -7,11 +11,11 @@ expressions, and are not asserted to be computed by the algorithm. -/
 namespace BOne.Seven
 set_option autoImplicit false
 
-abbrev keepBits := 303368735
-abbrev hitBits := 381314019
-abbrev probeBits := 381315905
-abbrev timeBits := 381317160
-abbrev memBits := 342052830
+abbrev keepBits := 317659972523836834
+abbrev hitBits := 399427219230399262
+abbrev probeBits := 399427219230399262
+abbrev timeBits := 399427219230399262
+abbrev memBits := 358232753293437572
 
 variable {k a b x y c z : ℕ}
 
@@ -37,7 +41,7 @@ theorem cancel_bound {c : ℕ} (hn : volume b k ≤ y)
   exact (Nat.mul_le_mul_left _ hn).trans (hx.trans (volume_mono _ h))
 
 /-- Explicit conversion between prime-power sizes and the common
-binary unit. One loss of 1/210000000 in the exponent suffices. -/
+binary unit. A loss of one binary place per grid unit in the exponent suffices. -/
 theorem digit_range {p m : ℕ} (hp : 1 < p) (_ha : 1 ≤ a) (h : a ≤ digits p) :
     volume (a-1) (length p m) ≤ p^(a*m) ∧ p^(a*m) ≤ volume a (length p m) := by
   have hb : 2^(digits p-1) ≤ p := (Nat.pow_pred_clog_lt_self (by decide : 1 < 2) hp).le

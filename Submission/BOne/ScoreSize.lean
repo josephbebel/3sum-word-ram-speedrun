@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Retune the score batches and reserve four bits for base-eleven ceilings.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.ScoreChecked
 import Submission.BOne.ActualBound
@@ -22,12 +26,12 @@ abbrev ScoreRow (p m : ℕ) := Score.Row (H p m) (AxisF p m)
 def kernelForScore (p m : ℕ) [Fact p.Prime] : Kernel (E p m × U p m) (AxisF p m) (·+·) :=
   ((primeAxis p).power (Fin (siteBits*m))).pair ((primeAxis p).power (Fin (colorBits*m)))
 
-abbrev colBits := 326916242
-abbrev scoreBits := 381025471
-abbrev takeBits := 42000000
-abbrev leaveBits := 339025471
+abbrev colBits := 342650870059843639
+abbrev scoreBits := 399116376646718785
+abbrev takeBits := 44000000000000000
+abbrev leaveBits := 355116376646718785
 
-theorem axis_size (hp : 400000000 ≤ digits p) (m : ℕ) :
+theorem axis_size (hp : 400000000000000000 ≤ digits p) (m : ℕ) :
     Fintype.card (AxisF p m) ≤ volume (siteBits+colorBits+1) (length p m) := by
   simp only [AxisF,Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,←pow_add,←Nat.add_mul]
   have h : siteBits+colorBits ≤ digits p := le_trans (by decide) hp
@@ -39,7 +43,7 @@ theorem axis_size (hp : 400000000 ≤ digits p) (m : ℕ) :
     exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right m h)
   exact mul_bound (digit_range (Fact.out : p.Prime).one_lt (by decide) h).2 e
 
-theorem score_size (hp : 400000000 ≤ digits p) (m : ℕ) :
+theorem score_size (hp : 400000000000000000 ≤ digits p) (m : ℕ) :
     Fintype.card (ScoreRow p m) ≤ volume scoreBits (length p m) := by
   have h : highBits ≤ digits p := le_trans (by decide) hp
   have he : Fintype.card (H p m) ≤ volume highBits (length p m) := by
@@ -52,16 +56,16 @@ theorem score_size (hp : 400000000 ≤ digits p) (m : ℕ) :
 namespace Certificate
 variable (B : Certificate p m J b)
 
-theorem column_size (hp : 400000000 ≤ digits p) :
+theorem column_size (hp : 400000000000000000 ≤ digits p) :
     Fintype.card (Score.Column B.L) ≤ volume colBits (length p m) := by
   let k := length p m
-  have hk : 3 ≤ k := by have := B.posJ;have := B.slack.large;unfold k;omega
+  have hk : 4 ≤ k := by have := B.posJ;have := B.slack.large;unfold k;omega
   have hg : Fintype.card (Space J k) ≤ volume (shiftBits+1) k :=
     (space_range B.posJ B.slack.large).2
   have ht : Fintype.card (Tags p m) ≤ volume (tagBits+1) k :=
     (tag_range (Fact.out : p.Prime).one_lt (le_trans (by decide) hp) m).2.trans
       (Nat.pow_le_pow_right (by decide)
-        (show tagBits*k+3 ≤ (tagBits+1)*k by rw [Nat.add_mul];omega))
+        (show tagBits*k+4 ≤ (tagBits+1)*k by rw [Nat.add_mul];omega))
   have hi : (2:ℕ)^(Fintype.card (Bits k)-highBits*k) ≤ volume rowBits k := by
     rw [bit_count,volume]
     exact Nat.pow_le_pow_right (by decide) (by unfold bits highBits rowBits;omega)

@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Update the prime threshold in the join cost estimates.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.VisitPrice
 import Submission.BOne.CountKeys
@@ -25,7 +29,7 @@ def assignments (n : ℕ) :=
   2*((∑ d ∈ T.Active n, (T.pane d).missing) * Fintype.card (PairSite p m n) *
       (depth p m n+1))
 
-theorem allocation (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n) :
+theorem allocation (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n) :
     assignments T n ≤ level p m n^timeBits := by
   have z : 0 < level p m n := Nat.pow_pos (by decide : 0 < 2)
   have a := mul_bound (T.free n) (site_cap p m n)
@@ -37,7 +41,7 @@ theorem allocation (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n) :
     ((pow_succ ..).symm.le.trans (Nat.pow_le_pow_right z
       (by decide : maskBits+4+unit+1 ≤ timeBits)))
 
-theorem bound (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n)
+theorem bound (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n)
     (large : 100 ≤ level p m n)
     (y : probes T D P ≤ level p m n ^ timeBits)
     (e : extraCost T R D P ≤ level p m n ^ timeBits) :
@@ -60,7 +64,7 @@ theorem bound (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n)
   apply le_trans _ ((Nat.mul_le_mul_right (level p m n^timeBits) large).trans_eq (pow_succ' ..).symm)
   omega
 
-theorem count_price (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n)
+theorem count_price (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n)
     (large : 100 ≤ level p m n) (y : probes T D P ≤ level p m n^timeBits) :
     totalCost T (countTask T D P) D P ≤ level p m n^(timeBits+1) :=
   bound T _ D P big hm hn large y ((extra_count T D P).le.trans y)

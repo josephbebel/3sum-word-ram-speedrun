@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use eleven positions and the conditioning cost for 484 masks.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Sizes
 
@@ -16,25 +20,26 @@ theorem binary_absorb (c d : ℕ) :
   rw [←mul_div_assoc,div_le_one (by positivity)] at hk
   exact_mod_cast hk
 
+set_option exponentiation.threshold 512 in
 theorem overhead_small : ∀ᶠ k : ℕ in atTop, overhead k ≤ 2^k := by
-  filter_upwards [eventually_ge_atTop 1,binary_absorb (6*(width+1)^56) 56] with k hk hc
+  filter_upwards [eventually_ge_atTop 1,binary_absorb (6*(width+1)^484) 484] with k hk hc
   have h : width*k+1 ≤ (width+1)*k := by rw [Nat.add_mul,one_mul];omega
-  have b := Nat.pow_le_pow_left h 56
+  have b := Nat.pow_le_pow_left h 484
   rw [mul_pow] at b
   unfold overhead
   rw [mul_assoc] at hc
-  have h1 := Nat.one_le_pow 56 _ hk
-  have h2 : 0 < (width+1)^56 * k^56 := Nat.mul_pos (by positivity) (by omega)
+  have h1 := Nat.one_le_pow 484 _ hk
+  have h2 : 0 < (width+1)^484 * k^484 := Nat.mul_pos (by positivity) (by omega)
   omega
 
 structure Slack (J k : ℕ) : Prop where
-  large : 3*J ≤ k
+  large : 4*J ≤ k
   histogram : overhead k ≤ 2^k
   flag : 3*(J+2) ≤ 2^k
   tables : (J+1)^4 ≤ 2^k
 
 theorem eventual_slack (J : ℕ) : ∀ᶠ k : ℕ in atTop, Slack J k := by
-  filter_upwards [eventually_ge_atTop (3*J),overhead_small,binary_absorb (3*(J+2)) 0,
+  filter_upwards [eventually_ge_atTop (4*J),overhead_small,binary_absorb (3*(J+2)) 0,
     binary_absorb ((J+1)^4) 0] with k hi ho hf hh
   exact ⟨hi,ho,by simpa using hf,by simpa using hh⟩
 

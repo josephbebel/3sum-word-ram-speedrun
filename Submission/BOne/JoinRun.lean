@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold throughout the join execution.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.JoinVisit
 
@@ -19,7 +23,7 @@ variable {X Y : Type} {B : Context X} {G : Context Y} {π : Y → X} {s : X → 
 variable {M : X → ℕ} {R : (x : X) → Task T (s x) (M x)}
 
 variable {T}
-theorem Executes.tag (h : Executes T B s M D P R) (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem Executes.tag (h : Executes T B s M D P R) (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (a : Series B d) (z : Series B t) :
     Adds B (cells p m s) (fun x => tagCost T (R x) (D x) (P x) (d x) (t x)) (M:=M)
       (fun x => tagValue T (R x) (D x) (P x) (d x) (t x)) := by
@@ -33,7 +37,7 @@ theorem Executes.tag (h : Executes T B s M D P R) (big : 400000000 ≤ digits p)
   intro Y E π e r
   exact (h.pull e).views (d:=fun y => d (π y)) (t:=fun y => t (π y)) r (a.pull e) (z.pull e)
 
-theorem Executes.shift (h : Executes T B s M D P R) (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem Executes.shift (h : Executes T B s M D P R) (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (a : Series B d) :
     Adds B (cells p m s) (fun x => shiftCost T (R x) (D x) (P x) (d x)) (M:=M)
       (fun x => shiftValue T (R x) (D x) (P x) (d x)) := by
@@ -44,7 +48,7 @@ theorem Executes.shift (h : Executes T B s M D P R) (big : 400000000 ≤ digits 
     exact (h.pull e).tag big hm (fun _ => hn _) (a.pull e) ht
   exact jobs.sum h.input.length
 
-theorem Executes.run (h : Executes T B s M D P R) (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem Executes.run (h : Executes T B s M D P R) (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (g : Access B s (fun x => Names.gain T.g (b*s x))) :
     Adds B (cells p m s) (fun x => totalCost T (R x) (D x) (P x)) (M:=M)
       (fun x => totalValue T (R x) (D x) (P x)) := by

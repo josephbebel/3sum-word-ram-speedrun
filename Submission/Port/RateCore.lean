@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Prove padding and simulation charges symbolically on the new grid.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 import Submission.Port.Interface
 import Submission.BOne.Contract
 
@@ -71,8 +75,8 @@ def clock (K : Nat) (U : Nat → Nat) (n : Nat) : Nat :=
 theorem transfer (h : Bridge) (source :
     ∀ κ : Nat, ∃ (c : Ram.Code) (d : Nat) (U : Nat → Nat),
       0 < d ∧ Source κ c d U ∧
-        ∀ K : Nat, EndStatement.BigO (clock K U) ((9079 : Rat) / 5000)) :
-    EndStatement.ThreeSum.SolvedInTime ((9079 : Rat) / 5000) := by
+        ∀ K : Nat, EndStatement.BigO (clock K U) ((199713609615199637 : Rat) / 109999999999999999)) :
+    EndStatement.ThreeSum.SolvedInTime ((199713609615199637 : Rat) / 109999999999999999) := by
   intro κ
   obtain ⟨c,d,U,hd,run,paid⟩ := source κ
   obtain ⟨P,b,K,sim⟩ := h c d hd
@@ -84,37 +88,48 @@ theorem transfer (h : Bridge) (source :
   obtain ⟨v,out,e,q⟩ := sim n x s t y hs hr exec W hw _ enough
   exact ⟨v,out,e,q.trans (decision (x:=x) ans),True.intro⟩
 
-set_option exponentiation.threshold 10000 in
-theorem unpad {T : Nat → Nat} {D : Nat}
-    (h : ∀ n : Nat, T n ^ 5000 ≤ D * (n+2)^9079) :
-    EndStatement.BigO T ((9079 : Rat) / 5000) := by
-  refine ⟨D * 2^9079, ?_⟩
+/-- Removing the additive padding costs one fixed multiplier. -/
+private theorem unpad {T : Nat → Nat} {D p q : Nat} {α : Rat}
+    (hd : α.den = q) (hp : α.num.toNat = p)
+    (h : ∀ n : Nat, T n ^ q ≤ D * (n+2)^p) :
+    EndStatement.BigO T α := by
+  refine ⟨D * 2^p, ?_⟩
   intro n hn
-  have hd : ((9079 : Rat) / 5000).den = 5000 := by decide +kernel
-  have hp : ((9079 : Rat) / 5000).num.toNat = 9079 := by decide +kernel
   rw [hd,hp]
-  have le := Nat.pow_le_pow_left (show n+2 ≤ 2*n by omega) 9079
+  have le := Nat.pow_le_pow_left (show n+2 ≤ 2*n by omega) p
   have bound := Nat.le_trans (h n) (Nat.mul_le_mul_left D le)
-  rw [Nat.mul_pow,←Nat.mul_assoc] at bound
+  rw [Nat.mul_pow, ← Nat.mul_assoc] at bound
   exact bound
 
-set_option exponentiation.threshold 2100000 in
-/-- The logarithmic allowance and normalization will be supplied by
-B2's budget library. Keep the arithmetic abstract in z to avoid ever
-expanding the large normalization constant. -/
+/-- The outer list reduction has already paid its own allowance.
+Keep powers symbolic and charge one further unit for the simulation. -/
+private theorem clock_bound {α : Rat} {p q base ticks : Nat}
+    (hd : α.den = q) (hp : α.num.toNat = p) (hcost : (ticks+1)*q ≤ base*p)
+    (z : Nat → Nat) (fee top K C : Nat)
+    (allowance : ∀ n : Nat, ((n+2).log2+2)^2 ≤ fee * z n)
+    (normalize : ∀ {n a c u r i : Nat}, a ≤ c * z n ^ u → u*r ≤ base*i →
+      a^r ≤ c^r * top^i * (n+2)^i) :
+    EndStatement.BigO (clock K (fun n => C * z n ^ ticks)) α := by
+  apply unpad (D := (K*C*fee)^q * top^p) hd hp
+  intro n
+  have h : clock K (fun m => C * z m ^ ticks) n ≤
+      K*C*fee * z n ^ (ticks+1) := by
+    have hlog := Nat.mul_le_mul_left (K * (C * z n ^ ticks)) (allowance n)
+    refine Nat.le_trans hlog (Nat.le_of_eq ?_)
+    rw [Nat.pow_succ (z n) ticks]
+    ac_rfl
+  exact normalize h hcost
+
+/-- The exponent is the reduced fraction after both allowances. -/
 theorem absorb (z : Nat → Nat) (fee top K C : Nat)
     (allowance : ∀ n : Nat, ((n+2).log2+2)^2 ≤ fee * z n)
-    (normalize : ∀ {n a c u r i : Nat}, a ≤ c * z n ^ u → u*r ≤ 1000000*i →
+    (normalize : ∀ {n a c u r i : Nat}, a ≤ c * z n ^ u → u*r ≤ 219999999999999998*i →
       a^r ≤ c^r * top^i * (n+2)^i) :
-    EndStatement.BigO (clock K (fun n => C * z n ^ 1815798)) ((9079 : Rat) / 5000) := by
-  apply unpad (D := (K*C*fee)^5000 * top^9079)
-  intro n
-  have h : clock K (fun m => C * z m ^ 1815798) n ≤
-      K*C*fee * z n ^ (1815798+1) := by
-    have hlog := Nat.mul_le_mul_left (K * (C * z n ^ 1815798)) (allowance n)
-    refine Nat.le_trans hlog (Nat.le_of_eq ?_)
-    rw [Nat.pow_succ (z n) 1815798]
-    ac_rfl
-  exact normalize (r:=5000) (i:=9079) h (by decide +kernel)
+    EndStatement.BigO (clock K (fun n => C * z n ^ 399427219230399273))
+      ((199713609615199637 : Rat) / 109999999999999999) :=
+  clock_bound (α:=((199713609615199637 : Rat) / 109999999999999999)) (p:=199713609615199637)
+    (q:=109999999999999999) (base:=219999999999999998) (ticks:=399427219230399273)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    z fee top K C allowance normalize
 
 end Port.Rate

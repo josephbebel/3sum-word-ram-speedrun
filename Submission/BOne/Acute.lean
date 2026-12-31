@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the flag size required by the new long dimension.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Format
 
@@ -66,7 +70,7 @@ private theorem volume_eq (a k : ℕ) : volume a k = (2^k)^a := by
   rw [volume,←pow_mul,Nat.mul_comm a k]
 
 theorem AcuteBound.specialize (h : AcuteBound) {p m J b : ℕ} [Fact p.Prime]
-    (T : Seven.Certificate p m J b) (hj : 155887202 ≤ J) : T.Rectangular := by
+    (T : Seven.Certificate p m J b) (hj : 163534493413124852 ≤ J) : T.Rectangular := by
   obtain ⟨hi,ho⟩ := T.dimensions hj
   rw [volume_eq] at hi ho
   have hk : 0 < length p m*J := Nat.mul_pos (by have := T.slack.large;omega) T.posJ

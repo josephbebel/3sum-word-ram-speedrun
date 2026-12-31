@@ -1,8 +1,12 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use eleven positions and the conditioning cost for 484 masks.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SevenAverage
 
 /-! Adaptation of the averaging argument from W1 OrbitDesign to the
-seven-position action. No discount from assuming a free action. -/
+eleven-position action. No discount from assuming a free action. -/
 noncomputable section
 set_option autoImplicit false
 set_option synthInstance.maxSize 4096
@@ -10,7 +14,7 @@ namespace BOne.Seven
 open Finset Word3.Orbit
 open scoped BigOperators Classical
 
-instance primeSeven : Fact (Nat.Prime 7) := ⟨by decide⟩
+instance primeEleven : Fact (Nat.Prime 11) := ⟨by decide⟩
 
 private theorem exception {A : Type} [Fintype A] [Nonempty A] (x : A)
     (f : A → ℝ) {m d : ℝ} (hm : f x ≤ m) (hd : ∀ y, y ≠ x → f y ≤ d)
@@ -36,7 +40,7 @@ def score (D : Seeds I X T k) (p : Bool) :=
 
 def price (I X T : Type) [Fintype I] [Fintype X] [DecidableEq X] [Fintype T] (p : Bool) (k : ℕ) :=
   (1 / (Fintype.card (Tail X):ℝ) + budget true p k) / Fintype.card T +
-    ((Fintype.card I:ℝ)+1)^56 * budget false p k
+    ((Fintype.card I:ℝ)+1)^484 * budget false p k
 
 omit [DecidableEq T] [AddCommGroup T] [DecidableEq I] in
 theorem nn (D : Seeds I X T k) (p : Bool) : 0 ≤ score D p :=

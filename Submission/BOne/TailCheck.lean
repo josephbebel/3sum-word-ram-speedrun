@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the tail check.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialTail
 
@@ -23,7 +27,7 @@ variable {r : (x : X) → TailScheme p m (s x)}
     {j : (x : X) → Rank.Index p (pointLength m (s x)) 1}
 
 
-theorem count_tail (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem count_tail (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x)))
@@ -56,7 +60,7 @@ theorem guard_eq {n : ℕ} (D : Seven.Data p m n) (r : TailScheme p m n)
 theorem work_fast (p m : ℕ) (w : Width B s) : NatFast B (Join.work p m s) :=
   (NatFast.const B 1).add ((level_fast p m w).pow (memBits+2))
 
-theorem tail_gate (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem tail_gate (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x)))

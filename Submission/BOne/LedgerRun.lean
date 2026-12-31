@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for output generation.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.LedgerCode
 import Submission.BOne.LedgerAll
@@ -47,7 +51,7 @@ theorem execute (h : Readable B p m s D) (u : Marked B p m s P)
   intro Y G π e d t v j r a z
   exact read_matches T (j:=j) (h.pull e) (u.pull e) (gain.pull e) r a z
 
-theorem emission (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem emission (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (large : ∀ x, 100 ≤ level p m (s x))
     (h : Readable B p m s D) (u : Marked B p m s (fun x => T.maps (D x)))
     (gain : Access B s (fun x => Names.gain T.g (b*s x))) :

@@ -1,0 +1,67 @@
+{
+  "revision": "Prepared for Joseph Bebel with OpenAI Codex in December 2026 for integer 3SUM with eleven-position masks.",
+  "scope": "Local verification of Submission.lean. This record is separate from the public verifier.",
+  "source": "58aadcbcb28a2ff72d33ae28bf82279ec9942396 (LamKappa/3sum-word-ram-speedrun, #456)",
+  "upstream": "5f05ced9375a76e1c85ab4616e3196493d2f8fc5 (LamKappa/research-results, 3sum/word-ram/v2)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "challenge_sha256": "4291e3f05781cea42f9d672ff73ceac1f6d1a0c3021038e94372fa8f7e1ad987",
+  "module_count": 1604,
+  "module_digest": "f587d154f8a9f76b6c3bf4be1d0c579bac7574adc549b583af8774dbc01c406a",
+  "changed_modules": 54,
+  "verifier_revision": "b0a16d49fa427cfc7384c96453fbe21d672ad418",
+  "recompiled_on_first_repeat": [
+    "Submission.BOne.AssembleRow",
+    "Submission.BOne.ChildSpec",
+    "Submission.BOne.FindPower",
+    "Submission.Port.Rate"
+  ],
+  "repeat_build": "The next lake build Submission completed with no rebuilt proof modules.",
+  "export_comparison": "After this last build, both the Nanoda input and the Comparator solution export were reproduced byte for byte.",
+  "decision_export_sha256": "62ea08ee0eb7941eaeafc529f3decc470948d367a5ff5c4487f9219bdce90ffd",
+  "second_clean_build": "An additional build from an unchanged copy of all 1604 sources gave identical axioms and byte-identical Comparator and Nanoda inputs. A repeat rebuilt no proof modules.",
+  "module_digest_algorithm": "Sort the Lean files in the local import closure of Submission by relative POSIX path. For each, append its UTF-8 path, one zero byte and the raw SHA-256 of its contents. Hash the concatenation with SHA-256.",
+  "exponent": "199713609615199637/109999999999999999",
+  "axioms": "'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Race.improves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "build": "lake build Submission completed successfully",
+  "source_updates_before_module_build": [
+    "2026-12-31T09:23:18Z FindPower.lean corrected before module build. No prior output present.",
+    "2026-12-31T09:35:29Z ChildSpec.lean revised before module build. No prior output present.",
+    "2026-12-31T09:35:29Z AssembleRow.lean revised before module build. No prior output present.",
+    "2026-12-31T09:37:44Z Port/Rate.lean revised before module build. No prior output present."
+  ],
+  "leanchecker_fresh": "lake env leanchecker --fresh Submission: exit 0",
+  "comparison": {
+    "scope": "Local check of Race.bound against the benchmark instantiated independently at this exponent",
+    "comparator_source_commit": "3927ad383f208ae977c340a91c48ac9b497d2097",
+    "comparator_build": "Unchanged Comparator library sources built with Lean 4.33.1. The local Lake project also declares an unrelated executable target.",
+    "comparator_source": "https://github.com/leanprover/comparator/tree/3927ad383f208ae977c340a91c48ac9b497d2097",
+    "lean4export_commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "local_configuration": "The local exporter is built from the pinned upstream source without the hosted verifier patches. Nanoda is invoked separately.",
+    "solution_constants": 88968,
+    "negative_control": "Reduce the numerator by one, preserving the denominator.",
+    "result": [
+      "Matched the target, its dependencies and primitive definitions",
+      "Rejected changed exponent as expected: Challenge and solution theorem statement do not match: 'Race.bound'",
+      "Axiom audit passed",
+      "Solution export rechecked in an empty Lean environment"
+    ]
+  },
+  "local_resources": {
+    "build": {
+      "exit_code": 0,
+      "wall_time": "37:44.48",
+      "maximum_rss_kib": 7335308
+    },
+    "fresh": {
+      "exit_code": 0,
+      "wall_time": "47:09.81",
+      "maximum_rss_kib": 10387204
+    },
+    "compare": {
+      "exit_code": 0,
+      "wall_time": "13:57.09",
+      "maximum_rss_kib": 5927540
+    }
+  }
+}

@@ -1,11 +1,14 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Check the strict rectangular rank inequality at the new dimensions.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Layer
 import Submission.BOne.RankExtract
 
-/-! The rectangular rank step. This file makes the open inequality
-visible as a proposition about the specific rational tensor. The
-inequality remains an open premise. All other transformations here
-include the simultaneous layer tags on the longer side. -/
+/-! The rectangular rank step includes the layer tags along the longer
+axis. The open inequality is the strict bound on the acute-triangle
+expression. `BOne.Verified.rank` supplies the rank theorem. -/
 noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 8192
@@ -54,7 +57,7 @@ of that theorem. This comment gives no formal proof of the hypothesis. -/
 def Rectangular : Prop :=
   asymptoticRank B.array ≤ ((2:ℝ)^(length p m*J)) ^ radius
 
-theorem dimensions (hj : 155887202 ≤ J) :
+theorem dimensions (hj : 163534493413124852 ≤ J) :
     Fintype.card (Inputs p m J) ≤ volume shortBits (length p m*J) ∧
     Fintype.card B.Outputs ≤ volume longBits (length p m*J) :=
   ⟨input_bound,B.capacity hj⟩
@@ -63,7 +66,7 @@ theorem strict_rank (h : B.Rectangular) :
     asymptoticRank B.array < (radix p m J:ℝ) :=
   lt_of_le_of_lt h (margin (Nat.mul_pos (by have := B.slack.large;have := B.posJ;omega) B.posJ))
 
-theorem fixed (hj : 155887202 ≤ J)
+theorem fixed (hj : 163534493413124852 ≤ J)
     (h : asymptoticRank B.array < (radix p m J:ℝ)) :
     ∃ r : ℕ, 0 < r ∧
     ∃ F : IntegerTable.Square (Fin r → Inputs p m J) (Fin r → B.Outputs)

@@ -1,0 +1,90 @@
+Integer 3SUM with eleven-position masks
+Revision for Joseph Bebel, December 2026
+
+Copyright 2026 Joseph Bebel for the new material, to the extent applicable.
+The new material is distributed under the Apache License, Version 2.0.
+See LICENSE. Existing notices and terms continue to apply.
+
+Joseph Bebel is the submitter. OpenAI Codex developed this revision for
+him, including the parameter search, affine mask design, formal adaptations,
+tests and documentation. No endorsement by any upstream contributor and
+no independent human proof review are claimed.
+
+Direct source
+=============
+
+LamKappa, 3SUM on the Big O Speedrun word RAM
+https://github.com/LamKappa/3sum-word-ram-speedrun/tree/58aadcbcb28a2ff72d33ae28bf82279ec9942396
+https://github.com/bigospeedrun/verifier/issues/456
+
+The parent commit ports the proof to Lean 4.33.1. It supplies the BOne
+and Word3 libraries, the OAI dependencies and the Port compiler, including
+the decision reduction, instruction simulation and cost transfer. The
+source identifies the work as AI-generated. Chang Xu (LamKappa) maintains
+the underlying research release.
+
+This revision retains all 1,604 Lean modules. It changes 51 files in
+Submission/BOne, two in Submission/Port and the entry point Submission.lean.
+Modified files carry change notices. The new design uses eleven positions
+and 484 masks. The changes include conditional moments of both signs,
+upward-rounded products, group and flag sizes, table dimensions, batching,
+a strict rectangular rank comparison, time and space bounds, and the two
+allowances for the final machine. The compiler, the statement, every
+Word3 and OAI file and the pinned build configuration are unchanged.
+The README has been rewritten. METHOD.md, verification records and
+this top-level notice have been added.
+
+Research sources and earlier notices
+=====================================
+
+Deterministic All-Target Integer 3SUM on the Word RAM via Rectangular
+Tensor Rank, 3sum/word-ram/v2, 31 December 2026.
+AI-generated research release maintained by Chang Xu (LamKappa).
+No human mathematical authorship is asserted by the release.
+https://github.com/LamKappa/research-results/tree/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram
+
+All-Target Integer 3SUM on the Word RAM with Counts, Signed Sums and
+Witnesses, 3sum/word-ram/v1.
+https://github.com/LamKappa/research-results/tree/5de31f8b0dc3a2e689ed0e41ffabee319def5695/results/3sum/word-ram
+
+The source distributions designate the original proof code as Apache-2.0
+and their original papers and documentation as CC BY 4.0.
+https://github.com/LamKappa/research-results/blob/5f05ced9375a76e1c85ab4616e3196493d2f8fc5/results/3sum/word-ram/LICENSE.md
+https://creativecommons.org/licenses/by/4.0/
+The method note describes the changed construction and records the new
+parameters. The research papers themselves are not bundled.
+
+The following files are reproduced unchanged from the direct parent.
+Historical inventories in them refer to their respective releases.
+    licenses/Apache-2.0.txt
+    licenses/NOTICE.txt
+    licenses/NOTICE-W1.txt
+    licenses/OpenAI-Math-Apache-2.0.txt
+    licenses/Anthropic-NOTICE.txt
+    licenses/Anthropic-LICENSE.txt
+
+OpenAI Math
+===========
+
+OpenAI, openai/math, revision d8a83e95f2784780115951f4e26343f0de305676.
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+The port includes 291 adapted OAI files, including an excerpt of the
+radial formula dependencies in Probability/Perceptron/Sphere/GaussianPolar.
+See licenses/OpenAI-Math-Apache-2.0.txt and the two historical notices for
+the inventory of further adaptations in BOne and Word3.
+
+Benchmark
+=========
+
+The unchanged Submission/EndStatement.lean comes from Anthropic, PBC,
+anthropics/formal-math, revision e1a4e6508154ea59f030480661590a9fe3018011,
+through the Big O Speedrun verifier.
+https://github.com/bigospeedrun/verifier/blob/b0a16d49fa427cfc7384c96453fbe21d672ad418/challenges/3sum-apsp/EndStatement.lean
+
+Anthropic wrote the formalization of the work of Josh Alman and Virginia
+Vassilevska Williams. See licenses/Anthropic-NOTICE.txt and
+licenses/Anthropic-LICENSE.txt. The package configuration and dependency
+pins come from the verifier profile. Lean, Mathlib and the locked external
+dependencies retain their respective terms.
+
+The README and method note give additional mathematical references.

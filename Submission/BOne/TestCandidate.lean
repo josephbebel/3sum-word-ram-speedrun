@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for candidate acceptance.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.FrontCharge
 
@@ -24,7 +28,7 @@ variable {r : (x : X) → Scheme p m (s x)}
     {u : X → ℕ} (V : T.scoreData)
 
 include V in
-theorem accept (big : 400000000 ≤ digits p)
+theorem accept (big : 400000000000000000 ≤ digits p)
     (h : Readable B p m s D) (gain : Access B s (fun x => Names.gain T.g (b*s x)))
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x))
     (rows : CodesF B p m s r) (idx : NatFast B (fun x => (i x).val))

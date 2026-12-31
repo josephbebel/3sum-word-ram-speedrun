@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Choose the flag and truncation in the exact ratio of the new grid.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.OutputRows
 import Submission.BOne.SlabCounts
@@ -19,21 +23,21 @@ open Word3 Word3.Rank Word3.Carry Seven
 def invSlack : ℕ := 10^84
 def order : ℕ := 10^85
 def digitCost : ℕ := 10^95
-def flagSize : ℕ := 37116*1000000
-def truncation : ℕ := 18421*1000000
+def flagSize : ℕ := 245301740119687275
+def truncation : ℕ := 121718342308802229
 def fixedBase (κ : ℕ) := radix κ digitCost
 
 theorem constants :
-    1000000000 ≤ invSlack ∧ 7*invSlack ≤ order ∧ Seven.unit ≤ digitCost ∧
-    155887202 ≤ flagSize ∧ 0 < truncation ∧
+    1000000000000000000 ≤ invSlack ∧ 7*invSlack ≤ order ∧ Seven.unit ≤ digitCost ∧
+    163534493413124852 ≤ flagSize ∧ 0 < truncation ∧
     truncation*shiftBits = flagSize*betaBits := by decide
 
 structure Parameters (κ p m J b : ℕ) [Fact p.Prime] where
   degree : 0 < κ
-  size : 1000000000 ≤ digits p
+  size : 1000000000000000000 ≤ digits p
   prime : 4*fixedBase κ < p
   positive : 0 < m
-  group : 155887202 ≤ J
+  group : 163534493413124852 ≤ J
   design : Certificate p m J b
 
 theorem parameters (κ : ℕ) (hk : 0 < κ) :

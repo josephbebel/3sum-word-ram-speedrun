@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime size for simultaneous shifts.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SelectedMaps
 
@@ -24,7 +28,7 @@ variable {r : (x : X) → TailScheme p m (s x)}
 
 variable {u W L M : X → ℕ} {f : (x : X) → Fin (M x) → ℤ} (V : T.scoreData)
 include V in
-theorem with_maps (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem with_maps (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D)
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x))
     (hw : NatFast B W) (fee : ∀ x, testCost p m s x ≤ L x)

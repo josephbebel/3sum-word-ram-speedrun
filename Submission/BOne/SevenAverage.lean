@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use eleven positions and the conditioning cost for 484 masks.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SevenRates
 import Submission.Word3.OrbitMatrix
@@ -48,7 +52,7 @@ theorem count_crossings (x y : Draw I k) (r : I → S) :
   rw [h,maskSet_card]
   exact sum_congr rfl fun _ _ => cross_dist ..
 
-def budget (v u : Bool) (k : ℕ) : ℝ := ((2:ℝ)^exponent v u)^(21*k)
+def budget (v u : Bool) (k : ℕ) : ℝ := ((2:ℝ)^exponent v u)^(11*k)
 theorem budget_pos (v u : Bool) (k : ℕ) : 0 < budget v u k :=
   pow_pos (zpow_pos (by norm_num) _) _
 
@@ -66,7 +70,7 @@ theorem different [Nonempty I] (hk : 0 < k) (hN : Fintype.card I = width*k)
     (b : Pattern → ℝ) (hb : ∀ i v,
       (∑ j : Pattern, (per j.1 : ℝ) * a^cross i j v * u j) ≤ width * b i * (u i:ℝ)) :
     (𝔼 t : Draw I k, a ^ crossings x t r) ≤
-      ((Fintype.card I:ℝ)+1)^56 * ∏ i, b i ^ counts k i := by
+      ((Fintype.card I:ℝ)+1)^484 * ∏ i, b i ^ counts k i := by
   classical
   let L (g : I) (j : Pattern) := a ^ cross (x.val g) j (r g) * (u j : ℝ)
   let U (g : I) := b (x.val g) * (u (x.val g):ℝ)
@@ -102,7 +106,7 @@ theorem different [Nonempty I] (hk : 0 < k) (hN : Fintype.card I = width*k)
 theorem changed_bound [Nonempty I] (hk : 0 < k) (hN : Fintype.card I = width*k)
     (x : Draw I k) (r : I → S) (p : Bool) :
     (𝔼 t : Draw I k, base p ^ crossings x t r) ≤
-      ((Fintype.card I:ℝ)+1)^56 * budget false p k :=
+      ((Fintype.card I:ℝ)+1)^484 * budget false p k :=
   (different hk hN x r _ (base_pos p).le (fun i => tilt p i.1) (fun _ => tilt_pos ..)
     (fun i => rate false p i.1) (fun i v => (changed_avg p i v).le)).trans
     (mul_le_mul_of_nonneg_left (product_bound false p k) (by positivity))

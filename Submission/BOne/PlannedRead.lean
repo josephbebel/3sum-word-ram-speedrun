@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Prove the truncation bound by cancellation and update both size thresholds.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Format
 import Submission.BOne.ActualBound
@@ -25,8 +29,8 @@ variable {p m J b : ℕ} [Fact p.Prime] (B : Certificate p m J b)
 
 include B in
 theorem cut_le : b ≤ J := by
-  have h := B.ratio
-  unfold shiftBits betaBits at h;omega
+  apply Nat.le_of_mul_le_mul_right _ (by decide : 0 < shiftBits)
+  exact B.ratio.trans_le (Nat.mul_le_mul_left _ (by decide : betaBits ≤ shiftBits))
 
 abbrev RankMatrix (u : ℕ) :=
   Matrix (H p m) (E p m) (U p m) B.Origin (Chunk J (length p m))
@@ -41,7 +45,7 @@ structure Tables where
 
 /-- This implication isolates the external input from all remaining
 preparation. The first branch uses no characteristic-specific lifting. -/
-theorem obtain_tables (hj : 155887202 ≤ J)
+theorem obtain_tables (hj : 163534493413124852 ≤ J)
     (hr : OAI.LinearAlgebra.SpectralBooks.asymptoticRank B.array < (radix p m J:ℝ)) :
     Nonempty B.Tables := by
   obtain ⟨r,hk,M,hM⟩ := B.fixed hj hr
@@ -75,7 +79,7 @@ theorem correct (a c : ℕ) (h : 0 < a+c) (D : Data p m (S.depth a c))
   exact Layer.cell (a:=a) (c:=c) B.book.encoding B.g S.L S.M B.cut_le D (B.maps D)
     hv (Nat.mul_pos B.posb (S.depth_pos h)) B.book.windows z y
 
-theorem simultaneous (hp : 400000000 ≤ digits p) (hm : 0 < m)
+theorem simultaneous (hp : 400000000000000000 ≤ digits p) (hm : 0 < m)
     (a c : ℕ) (h : 0 < a+c) (D : Data p m (S.depth a c)) :
     B.Reads (length p m*S.depth a c) D (B.maps D) ∧
       ∀ z y, S.output a c D z y = D.raw z y :=

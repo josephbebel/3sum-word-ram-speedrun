@@ -1,8 +1,12 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Keep the fine time and space exponents on the grid through the caller.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Charged
 
 /-! Generic two-threshold dispatcher. Prove both the advertised integer
-inequalities and an integral power estimate with strict slack for the
+inequalities and an integral power estimate at grid precision for the
 same run. The small branch is the padded-list W1 program. -/
 set_option autoImplicit false
 set_option exponentiation.threshold 2100000
@@ -20,7 +24,7 @@ structure Large (fast : Code) (κ w d u M N : ℕ) : Prop where
 def Checked (c : Code) (κ w d C : ℕ) :=
   ∀ n x, Admissible x n κ w → ∃ y s t, Completion c n d x y s t ∧ x.Rows y ∧
     total n s t^10000 ≤ C*(n+2)^18158 ∧ s^100000 ≤ C*(n+2)^162883 ∧
-    total n s t^1000000 ≤ C*(n+2)^1815797 ∧ s^1000000 ≤ C*(n+2)^1628824
+    total n s t^219999999999999998 ≤ C*(n+2)^399427219230399272 ∧ s^219999999999999998 ≤ C*(n+2)^358232753293437582
 
 theorem Checked.meets {C : ℕ} (h : Checked fast κ w d C) : Meets fast κ w d C := by
   intro n x hx
@@ -41,9 +45,9 @@ private theorem combined (a b c d e f g i : ℕ) :
 theorem attach (h : Large fast κ w d u M N) :
     ∃ d' C, 0 < d' ∧ 0 < C ∧ Checked (program u fast) κ w d' C := by
   obtain ⟨C,hC,a,b,c,i,e,f,g,j⟩ := combined
-    ((M+16*N+320)^10000) (N^100000) ((M+16*N+320)^1000000) (N^1000000)
+    ((M+16*N+320)^10000) (N^100000) ((M+16*N+320)^219999999999999998) (N^219999999999999998)
     ((shortTime u)^10000) ((Direct.directWords u)^100000)
-    ((shortTime u)^1000000) ((Direct.directWords u)^1000000)
+    ((shortTime u)^219999999999999998) ((Direct.directWords u)^219999999999999998)
   refine ⟨coeff κ w d u fast,C,by unfold coeff degree;omega,hC,?_⟩
   intro n x hx
   by_cases he : u ≤ n

@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new rank, split lengths and integral bit counts.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Letters
 import Submission.BOne.TrialBounds
@@ -9,8 +13,8 @@ level of the choice of constant block parameters. -/
 set_option autoImplicit false
 namespace BOne.Seven
 
-abbrev prefixBits := 39264330
-abbrev suffixBits := 303078300
+abbrev prefixBits := 41194465936961690
+abbrev suffixBits := 317349129940156356
 abbrev prefixGroups (n : ℕ) := prefixBits*n
 abbrev suffixGroups (n : ℕ) := suffixBits*n
 def groups (n : ℕ) := prefixGroups n + suffixGroups n

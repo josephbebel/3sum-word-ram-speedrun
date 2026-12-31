@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Raise the prime and rounding thresholds for the finer grid.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialBounds
 import Mathlib.Data.Nat.Log
@@ -23,8 +27,8 @@ def blocks (p m stride q n : ℕ) :=
 
 structure Fits (p m s q n : ℕ) : Prop where
   prime : p.Prime
-  width : 1000000000 ≤ digits p
-  large : 1000000000 ≤ q
+  width : 1000000000000000000 ≤ digits p
+  large : 1000000000000000000 ≤ q
   mpos : 0 < m
   spos : 0 < s
   npos : 1 < n
@@ -33,7 +37,7 @@ structure Fits (p m s q n : ℕ) : Prop where
 
 variable {p m s q n a : ℕ}
 
-theorem round (hp : p.Prime) (hd : 1000000000 ≤ digits p) (hq : 1000000000 ≤ q)
+theorem round (hp : p.Prime) (hd : 1000000000000000000 ≤ digits p) (hq : 1000000000000000000 ≤ q)
     (hm : 0 < m) (ha : 0 < a) (hn : 1 < n) (h : (largest p m a)^q ≤ n) :
     Fits p m (blocks p m a q n) q n := by
   let z := (largest p m a)^q
@@ -60,7 +64,7 @@ theorem round (hp : p.Prime) (hd : 1000000000 ≤ digits p) (hq : 1000000000 ≤
 theorem multiple (p m a q n : ℕ) : a ∣ blocks p m a q n := dvd_mul_right _ _
 
 theorem number_exists (B : ℕ) :
-    ∃ p, Nat.Prime p ∧ 4*B < p ∧ 1000000000 ≤ digits p := by
+    ∃ p, Nat.Prime p ∧ 4*B < p ∧ 1000000000000000000 ≤ digits p := by
   have h (L : ℕ) : ∃ p, Nat.Prime p ∧ 4*B < p ∧ L ≤ digits p := by
     obtain ⟨p,hm,hp⟩ := Nat.exists_infinite_primes (4*B+1+2^L)
     have he : 2^L ≤ 2^digits p := (by omega : 2^L ≤ p).trans (Nat.le_pow_clog (by decide) _)

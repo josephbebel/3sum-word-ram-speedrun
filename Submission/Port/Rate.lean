@@ -1,14 +1,21 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Carry both logarithmic allowances through the exact final normalization.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 import Submission.Port.RateCore
 import Submission.BOne.Closed
 
-/-! B2 with a second logarithmic allowance.
+/-! B2 on the eleven-position grid.
 
 Adapted from the Apache-2.0 Word RAM 3SUM v2 proof, especially
 BOne/SingleProgram.lean and BOne/OuterBounds.lean. We take the original
-execution *before* its last rounding to denominator 10000. The source
-trace, including input and output, uses 1815798 of the millionth powers.
-A fixed quadratic logarithmic overhead uses one additional power.
-The final normalization targets the reduced fraction 9079/5000 directly. -/
+execution *before* its last rounding to denominator 10000. We now retain
+the finer time estimate through the decision theorem.
+
+The two logarithmic allowances pay for distinct operations. One covers
+the outer list reduction. The other covers the simulation of the source
+machine by the official word RAM. The exponent is reduced only after
+both charges have been included. -/
 noncomputable section
 set_option autoImplicit false
 set_option exponentiation.threshold 2100000
@@ -63,14 +70,18 @@ theorem fast (κ : Nat) :
     (read_cost n (space A X) (16+j+1)).trans (work_bound A X e t)⟩
 
 theorem allowed (K C : Nat) :
-    EndStatement.BigO (clock K (work C)) ((9079 : Rat) / 5000) :=
-  absorb Budget.size (Budget.fee 0 2) (2^Budget.unit*4) K C
-    (fun n => Budget.allowance n 0 2) (fun {n a c u r i} h b => Budget.normalize (n:=n) (a:=a) (c:=c) (u:=u) (r:=r) (i:=i) h b)
+    EndStatement.BigO (clock K (work C)) ((199713609615199637 : Rat) / 109999999999999999) := by
+  have priced := absorb Budget.size (Budget.fee 0 2) (2^Budget.unit*4) K C
+    (fun n => Budget.allowance n 0 2)
+    (fun {n a c u r i} h b =>
+      Budget.normalize (n:=n) (a:=a) (c:=c) (u:=u) (r:=r) (i:=i) h b)
+  rw [show (399427219230399273 : Nat) = Budget.time + 1 from rfl] at priced
+  exact priced
 
 end Port.Rate
 
 theorem Port.solve (h : Port.Bridge) :
-    EndStatement.ThreeSum.SolvedInTime ((9079 : Rat) / 5000) := by
+    EndStatement.ThreeSum.SolvedInTime ((199713609615199637 : Rat) / 109999999999999999) := by
   apply Port.Rate.transfer h
   intro κ
   obtain ⟨c,d,C,hd,r⟩ := Port.Rate.fast κ

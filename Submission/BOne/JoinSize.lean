@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Adapt the directory depth and allocation bounds to the new key size.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.KeyCap
 
@@ -23,9 +27,9 @@ theorem extra_small {k : ℕ} (h : 100 ≤ k) : 128*(keyBits*k+1) ≤ 2^k := by
     omega
 
 omit hp in
-theorem depth_bound (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n) :
+theorem depth_bound (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : 0 < n) :
     128*(depth p m n+1) ≤ level p m n :=
-  extra_small ((le_trans (by decide : 100 ≤ 400000000) big).trans
+  extra_small ((le_trans (by decide : 100 ≤ 400000000000000000) big).trans
     ((Nat.le_mul_of_pos_left _ hm).trans (Nat.le_mul_of_pos_right _ hn)))
 
 omit hp in
@@ -54,7 +58,7 @@ def count (T : Certificate p m J b)
 
 def cells (p m : ℕ) (s : X → ℕ) (x : X) := level p m (s x) ^ (memBits+2)
 
-theorem fits_both (big : 400000000 ≤ digits p) (hm : 0 < m)
+theorem fits_both (big : 400000000000000000 ≤ digits p) (hm : 0 < m)
     (hn : ∀ x, 0 < s x) (x : X) :
     Interval.space (count T d t) (fun x => depth p m (s x)) x ≤ cells p m s x :=
   two_maps (length_cap T (d x) (t x)) (depth_bound big hm (hn x))

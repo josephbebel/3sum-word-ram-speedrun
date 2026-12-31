@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Increase the binary key capacity to cover the new dimensions.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.JoinKeys
 
@@ -14,7 +18,7 @@ namespace BOne.Join
 open Word3 Word3.Ram BOne.Seven BOne.Size BOne.Arrays BOne.Emitter BOne.Screen Finset
 variable {p m J b n : ℕ} [hp : Fact p.Prime] (T : Certificate p m J b)
 
-abbrev keyBits := 1000000000
+abbrev keyBits := 1000000000000000000
 def depth (p m n : ℕ) := keyBits*(Seven.length p m*n)
 
 omit hp in

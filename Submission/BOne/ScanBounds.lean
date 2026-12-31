@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Raise the dimension limit for the scan bounds.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.DigitBudget
 import Submission.Word3.RankNested
@@ -13,7 +17,7 @@ namespace Fits
 variable (h : Fits p m s q n)
 include h
 
-theorem axis_bounds {a : ℕ} (ha : 1 ≤ a) (hb : a ≤ 1000000000) :
+theorem axis_bounds {a : ℕ} (ha : 1 ≤ a) (hb : a ≤ 1000000000000000000) :
     level p m s^(a-1) ≤ p^(a*m*s) ∧ p^(a*m*s) ≤ level p m s^a := by
   have e := repeated_range (m:=m) (s:=s) h.prime.one_lt ha (hb.trans h.width)
   rw [level,←pow_mul,←pow_mul,Nat.mul_comm _ (a-1),Nat.mul_comm _ a]

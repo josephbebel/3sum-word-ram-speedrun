@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for both selected maps.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.ChooseTail
 
@@ -30,12 +34,12 @@ theorem tail_fast (p m : ℕ) (w : Width B s) : NatFast B (tailSpace p m s) := b
     ((NatFast.const B 1).add (together_fast u u))))
 
 omit hp in
-theorem tail_space (big : 400000000 ≤ digits p) (s : X → ℕ) (x : X)
+theorem tail_space (big : 400000000000000000 ≤ digits p) (s : X → ℕ) (x : X)
     (large : 100 ≤ level p m (s x)) :
     tailSpace p m s x ≤ 6*Join.cells p m s x := by
   have a : level p m (s x) ≤ Join.cells p m s x := Nat.le_self_pow (Nat.succ_ne_zero _) _
   have c : tailRows m (s x) ≤ Join.cells p m s x :=
-    (digit_small (m:=m) (le_trans (by decide : tailBits ≤ 400000000) big) _).trans a
+    (digit_small (m:=m) (le_trans (by decide : tailBits ≤ 400000000000000000) big) _).trans a
   dsimp only [tailSpace,jobSpace,pickSpace,twice,together,Join.work]
   omega
 
@@ -48,7 +52,7 @@ def Consume (T : Certificate p m J b) (B : Context X) (s W L : X → ℕ) {M : X
     Marked G p m (s ∘ π) (fun y => T.maps (D (π y))) →
     Paid G (W ∘ π) (L ∘ π) (M:=M ∘ π) (fun y => f (π y))
 
-theorem after_front (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
+theorem after_front (big : 400000000000000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (h : Readable B p m s D) (k : FrontMap B p m s (fun x => Emitter.frontOnly T (D x)))
     (large : ∀ x, 100 ≤ level p m (s x))
     (gain : Access B s (fun x => Names.gain T.g (b*s x)))
@@ -62,7 +66,7 @@ theorem after_front (big : 400000000 ≤ digits p) (hm : 0 < m) (hn : ∀ x, 0 <
   exact go e (gain.pull e) (from_tail (h.length.pull e) (k.pull e) v)
 
 include V in
-theorem with_gain (big : 400000000 ≤ digits p)
+theorem with_gain (big : 400000000000000000 ≤ digits p)
     (h : Readable B p m s D) (gain : Access B s (fun x => Names.gain T.g (b*s x)))
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x)) (hm : 0 < m) (hn : ∀ x, 0 < s x)
     (hw : NatFast B W) (go : Consume T B s W L D f) :

@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the second filter.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialPriceX
 import Submission.BOne.AlignCost
@@ -43,7 +47,7 @@ variable {u : X → ℕ} {r : (x : X) → Scheme p m (s x)}
   (V : T.scoreData)
 
 include V in
-theorem supply_by_dot (big : 400000000 ≤ digits p)
+theorem supply_by_dot (big : 400000000000000000 ≤ digits p)
     (n : NatFast B t) (h : Readable B p m s D)
     (k : FrontMap B p m s (fun x => paintFront (r x)))
     (gain : Access B s (fun x => Names.gain T.g (b*s x)))

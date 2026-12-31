@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new rank, split lengths and integral bit counts.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Certificate
 import Submission.BOne.RoundRobin
@@ -42,12 +46,12 @@ end Round
 
 namespace Seven
 open Round Binary
-abbrev shortBits := 248972640
-abbrev rankBits := 342342630
-abbrev longBits := 341765991
+abbrev shortBits := 260883623353281212
+abbrev rankBits := 358543595877118046
+abbrev longBits := 357921910709757107
 variable {p m J k b : ℕ} [Fact p.Prime]
 
-theorem two_chunks (hj : 155887202 ≤ J) (hs : Slack J k) :
+theorem two_chunks (hj : 163534493413124852 ≤ J) (hs : Slack J k) :
     (Fintype.card (Chunk J k))^2 ≤ volume 1 k := by
   have hpos : 0 < J := by omega
   have hv : Fintype.card (Chunk J k)^J ≤ volume (shiftBits+1) k := by
@@ -89,7 +93,7 @@ instance originFinite : Fintype B.Origin := by
   exact Fintype.ofFinite (Orbit.Classes (Space J (length p m))
     (Layout.Word (Tags p m) (Bits (length p m))))
 
-theorem capacity (hj : 155887202 ≤ J) :
+theorem capacity (hj : 163534493413124852 ≤ J) :
     Fintype.card B.Outputs ≤ volume longBits (length p m*J) := by
   refine (card_letters B.Origin _ J b).trans (letter_bound ?_ ?_ ?_ ?_)
   · have := B.slack.large;omega

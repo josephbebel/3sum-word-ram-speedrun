@@ -1,12 +1,15 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Transfer both new rates after removing the unit factor symbolically.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Endpoints
 import Submission.BOne.Rates
 import Submission.BOne.Assignment
 
-/-! The cutoff dispatcher can be used with a padded grid. This adapter
-leaves the large physical run as an explicit open obligation. Its
-output prefix must be the given mathematical vector, including the
-original positions. No part of the remaining program is supplied here. -/
+/-! Convert padded grid estimates for one execution to two pairs
+of time and space bounds. The physical execution and its correct output
+prefix are hypotheses here and are discharged later in the library. -/
 set_option autoImplicit false
 set_option exponentiation.threshold 2100000
 set_option maxHeartbeats 800000
@@ -23,20 +26,23 @@ theorem preserved {x : Instance} {y z : Ram.Store} (hy : x.Answers y)
   rw [he _ (by omega),he _ (by omega),he _ (by omega),he _ (by omega)]
   exact hy k
 
+-- Remove the unit factor before specializing the large grid exponents.
+private theorem transfer_unit {z t T a b r i : ℕ} (hz : 1 < z) (hn : z^r ≤ n)
+    (ht : t ≤ T*z^i) (rate : i*b ≤ r*a) :
+    CPow n t a b (T^b) := by
+  have he : z^r ≤ 1*n := by rw [one_mul];exact hn
+  simpa only [CPow,one_pow,mul_one] using Fast.transfer hz he ht rate
+
 theorem top {z t s T S : ℕ} (hz : 1 < z) (hn : n ≤ z^unit) (hl : z^(unit-2) ≤ n)
     (ht : t ≤ T*z^billTime) (hs : s ≤ S*z^billSpace) :
     total n s (t+88)^10000 ≤ (T+16*S+320)^10000*(n+2)^18158 ∧
     s^100000 ≤ S^100000*(n+2)^162883 ∧
-    total n s (t+88)^1000000 ≤ (T+16*S+320)^1000000*(n+2)^1815797 ∧
-    s^1000000 ≤ S^1000000*(n+2)^1628824 := by
+    total n s (t+88)^219999999999999998 ≤ (T+16*S+320)^219999999999999998*(n+2)^399427219230399272 ∧
+    s^219999999999999998 ≤ S^219999999999999998*(n+2)^358232753293437582 := by
   obtain ⟨u,v,a,b,c,d⟩ := both_rates
   have pay := Fast.pay hz hn u v ht hs
-  have he : z^(unit-2) ≤ 1*n := by rw [one_mul];exact hl
-  refine ⟨?_,?_,?_,?_⟩
-  · simpa only [CPow,one_pow,mul_one] using Fast.transfer hz he pay c
-  · simpa only [CPow,one_pow,mul_one] using Fast.transfer hz he hs d
-  · simpa only [CPow,one_pow,mul_one] using Fast.transfer hz he pay a
-  · simpa only [CPow,one_pow,mul_one] using Fast.transfer hz he hs b
+  exact ⟨transfer_unit hz hl pay c, transfer_unit hz hl hs d,
+    transfer_unit hz hl pay a, transfer_unit hz hl hs b⟩
 
 namespace Plan
 variable [Fact p.Prime] {T : Parameters κ p m J b} (A : Plan T)

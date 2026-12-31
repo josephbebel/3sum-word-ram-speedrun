@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the front workspace.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.ChooseFront
 import Submission.BOne.GainCost
@@ -37,11 +41,11 @@ theorem sublevel (p m n : ℕ) :
   Nat.le_self_pow (Nat.succ_ne_zero _) _
 
 omit hp in
-theorem front_space (big : 400000000 ≤ digits p) (s : X → ℕ) (x : X)
+theorem front_space (big : 400000000000000000 ≤ digits p) (s : X → ℕ) (x : X)
     (large : 100 ≤ level p m (s x)) :
     frontSpace p m s x ≤ 13 * testSpace p m s x := by
   have t : frontRows m (s x) ≤ testSpace p m s x :=
-    (digit_small (m:=m) (le_trans (by decide : colorBits ≤ 400000000) big) _).trans (sublevel ..)
+    (digit_small (m:=m) (le_trans (by decide : colorBits ≤ 400000000000000000) big) _).trans (sublevel ..)
   have y : 100 ≤ testSpace p m s x := large.trans (sublevel ..)
   dsimp only [frontSpace,jobSpace,five,triple,twice,together,pickSpace]
   omega
@@ -54,7 +58,7 @@ theorem front_fast (p m : ℕ) (w : Width B s) : NatFast B (frontSpace p m s) :=
   exact n.add (n.add ((NatFast.const B 1).add ((NatFast.const B 1).add f)))
 
 include V in
-theorem complete (big : 400000000 ≤ digits p) (h : Readable B p m s D)
+theorem complete (big : 400000000000000000 ≤ digits p) (h : Readable B p m s D)
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x)) :
     Paid B (fun x => 14*testSpace p m s x) (testCost p m s)
       (M:=fun x => frontRows m (s x)) (fun x => MenuCode.table (selectedF T (D x))) := by

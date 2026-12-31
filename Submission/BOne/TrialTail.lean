@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for tail probes.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.JoinCounter
 import Submission.BOne.Shadow
@@ -50,7 +54,7 @@ theorem stable_probes {n : ℕ} (D : Seven.Data p m n) (r : TailScheme p m n) (t
     Join.probes T (projected D t) (projectedPaint (Emitter.frontOnly T D) r t) =
       Join.probes T D (T.maps D) := rfl
 
-theorem probe_bound (big : 400000000 ≤ digits p) (hm : 0 < m) {n : ℕ} (hn : 0 < n)
+theorem probe_bound (big : 400000000000000000 ≤ digits p) (hm : 0 < m) {n : ℕ} (hn : 0 < n)
     (D : Seven.Data p m n) :
     Join.probes T D (T.maps D) ≤ level p m n^timeBits := by
   have h := (T.reads big hm hn D).2.1

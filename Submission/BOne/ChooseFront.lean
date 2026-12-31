@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Propagate the prime size through selection of the front map.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TestCandidate
 
@@ -35,7 +39,7 @@ theorem selected_eq {n : ℕ} (D : Seven.Data p m n) :
       (Seven.flatten p (colorBits*m) n) := rfl
 
 include V in
-theorem front_check (big : 400000000 ≤ digits p)
+theorem front_check (big : 400000000000000000 ≤ digits p)
     (h : Readable B p m s D) (gain : Access B s (fun x => Names.gain T.g (b*s x)))
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x))
     (r : (x : X) → Scheme p m (s x)) (i : (x : X) → Fin (frontRows m (s x)))
@@ -49,7 +53,7 @@ theorem front_check (big : 400000000 ≤ digits p)
   exact h₁
 
 include V in
-theorem front_schedule (big : 400000000 ≤ digits p)
+theorem front_schedule (big : 400000000000000000 ≤ digits p)
     (h : Readable B p m s D) (gain : Access B s (fun x => Names.gain T.g (b*s x)))
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x)) :
     MenuCode.Schedule B p 2 (fun x => frontDim m (s x)) (fun x => frontRows m (s x))
@@ -68,7 +72,7 @@ theorem front_schedule (big : 400000000 ≤ digits p)
 def frontSpace (p m : ℕ) (s : X → ℕ) := jobSpace (five (testSpace p m s)) (fun x => frontRows m (s x))
 
 include V in
-theorem select_front (big : 400000000 ≤ digits p)
+theorem select_front (big : 400000000000000000 ≤ digits p)
     (h : Readable B p m s D) (gain : Access B s (fun x => Names.gain T.g (b*s x)))
     (st : ∀ x, s x = scoreBits*u x) (large : ∀ x, 100 ≤ level p m (s x)) :
     Paid B (frontSpace p m s) (testCost p m s) (M:=fun x => frontRows m (s x))

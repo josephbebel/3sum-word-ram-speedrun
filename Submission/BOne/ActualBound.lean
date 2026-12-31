@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime size in the table read bounds.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.SizesToCounts
 import Mathlib.Logic.Equiv.Fin.Basic
@@ -62,7 +66,7 @@ def Reads (k : ℕ) (D : Data p m s)
     (B.book.encoding.blocks s).names.folded B.g (b*s) v x -
       (∑ d ∈ B.Active s, Names.gain B.g (b*s) d * (B.pane d).ledger D P x) = D.raw z j
 
-theorem reads (hp : 400000000 ≤ digits p) (hm : 0 < m) (hs : 0 < s) (D : Data p m s) :
+theorem reads (hp : 400000000000000000 ≤ digits p) (hm : 0 < m) (hs : 0 < s) (D : Data p m s) :
     B.Reads (length p m*s) D (B.maps D) := by
   obtain ⟨hu,hv,hw⟩ := B.joined D (siteDigits p m s) (flatten p (colorBits*m) s)
     (pointDigits p m s) (flatten p (tailBits*m) s) hp hm hs
@@ -73,7 +77,7 @@ end Certificate
 /-- No arm of this theorem assumes an encoding, an algorithm for
 finding a low rank, or a promise on the input colours. It does not
 bound the work of computing the dense layer tables or trial scores. -/
-theorem for_all_tables {p J b : ℕ} [Fact p.Prime] (hp : 400000000 ≤ digits p)
+theorem for_all_tables {p J b : ℕ} [Fact p.Prime] (hp : 400000000000000000 ≤ digits p)
     (hj : 0 < J) (hb : 0 < b) (hr : b*shiftBits = J*betaBits) :
     ∀ᶠ m : ℕ in Filter.atTop, ∃ B : Certificate p m J b,
       ∀ s : ℕ, 0 < s → ∀ D : Data p m s, B.Reads (length p m*s) D (B.maps D) := by

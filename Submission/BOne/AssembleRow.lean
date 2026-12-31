@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the field projection explicitly to keep large powers symbolic.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.GroupRead
 import Submission.BOne.PlusVector
@@ -37,9 +41,12 @@ theorem read_pair (f : Fill.Local C (pairSize a) (A.pairs n a))
 theorem read_plain (f : Fill.Local C (four a) (A.plain n a))
     {k : (x : X) → (a x).Pos} (hk : NatFast C (fun x => (k x).val))
     (j : ℕ) (hj : j < 4) :
-    Ram.Fast C (fun x => A.result (n x) (a x).input (4*(k x).val+j)) :=
-  f C.self (fun x => ⟨4*(k x).val+j,by have u : (k x).val < (a x).len := (k x).isLt;simp only [four,id_eq];omega⟩)
-    (((NatFast.const C 4).mul hk).add (.const C j))
+    Ram.Fast C (fun x => A.result (n x) (a x).input (4*(k x).val+j)) := by
+  have r := f C.self (fun x => ⟨4*(k x).val+j, by
+    have u : (k x).val < (a x).len := (k x).isLt
+    simp only [four,id_eq]
+    omega⟩) (((NatFast.const C 4).mul hk).add (.const C j))
+  exact r.change fun _ => by simp only [plain, fields, id_eq]
 
 theorem read_result (h : Single.Source C n a κ w)
     (u : Fill.Local C (four a) (A.plain n a)) (f : Fill.Local C (pairSize a) (A.pairs n a))

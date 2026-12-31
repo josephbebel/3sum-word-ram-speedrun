@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the trial cost.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialFull
 import Submission.BOne.AlignSize
@@ -20,7 +24,7 @@ open BOne.Screen BOne.Flag
 variable {J b : ℕ} (T : Certificate p m J b)
     {t : X → ℕ}
 
-theorem source_rate (big : 400000000 ≤ digits p) (s : X → ℕ) (x : X) :
+theorem source_rate (big : 400000000000000000 ≤ digits p) (s : X → ℕ) (x : X) :
     sourceTime p m s x ≤ level p m (s x)^memBits := by
   have h : highBits ≤ digits p := le_trans (by decide) big
   have hi : Highs p m ≤ volume highBits (Seven.length p m) := by
@@ -32,7 +36,7 @@ theorem source_rate (big : 400000000 ≤ digits p) (s : X → ℕ) (x : X) :
   rw [volume_pow,←Plan.budget_eq]
   exact volume_mono _ (by decide)
 
-theorem price (big : 400000000 ≤ digits p) {a c : X → ℕ} (x : X) (u : ℕ)
+theorem price (big : 400000000000000000 ≤ digits p) {a c : X → ℕ} (x : X) (u : ℕ)
     (ha : a x = takeBits*u) (hc : c x = leaveBits*u)
     (large : 100 ≤ level p m (a x+c x)) :
     1+batchWords p m a c x ≤ level p m (a x+c x)^(memBits+1) ∧

@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Raise the prime and rounding thresholds for the finer grid.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.Projection
 
@@ -42,9 +46,9 @@ theorem width_bound (hb : 2 ≤ B) (h : B^d ≤ 4*n^κ) (hn : 1 < n) :
 def threshold (p κ m a q k : ℕ) :=
   max 2 (max (largest p m a ^ q) (Rank.digitThreshold κ k))
 
-theorem prepared [Fact p.Prime] (hp : 1000000000 ≤ digits p)
+theorem prepared [Fact p.Prime] (hp : 1000000000000000000 ≤ digits p)
     (hB : 2 ≤ B) (hb : 4*B < p) (hκ : 0 < κ)
-    (hq : 1000000000 ≤ q) (hr : 7*q ≤ k) (hm : 0 < m) (ha : 0 < a)
+    (hq : 1000000000000000000 ≤ q) (hr : 7*q ≤ k) (hm : 0 < m) (ha : 0 < a)
     (h : threshold p κ m a q k ≤ n)
     {x : Instance} (hx : Admissible x n κ w) :
     Input x p m (blocks p m a q n) q n k B κ (places B κ n) w := by
@@ -55,7 +59,7 @@ theorem prepared [Fact p.Prime] (hp : 1000000000 ≤ digits p)
     hB,hb,lo,hi,hr,by omega⟩
 
 theorem concrete :
-    1000000000 ≤ (10:ℕ)^84 ∧ 7*10^84 ≤ (10:ℕ)^85 ∧ 0 < (10:ℕ)^95 := by decide
+    1000000000000000000 ≤ (10:ℕ)^84 ∧ 7*10^84 ≤ (10:ℕ)^85 ∧ 0 < (10:ℕ)^95 := by decide
 
 namespace Fits
 variable (h : Fits p m s q n)

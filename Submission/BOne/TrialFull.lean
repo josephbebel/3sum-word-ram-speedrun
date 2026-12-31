@@ -1,3 +1,7 @@
+/- Modified in December 2026 for Joseph Bebel with OpenAI Codex.
+   Use the new prime threshold for the full trial.
+   Derived from LamKappa's 3SUM word-RAM port at 58aadcbcb28a (Apache-2.0).
+   See NOTICE and licenses/ for attribution and terms. -/
 -- Adapted for Big O Speedrun from Word RAM 3SUM v2 (Apache-2.0). Relocated imports, Lean 4.33.1.
 import Submission.BOne.TrialPair
 import Submission.BOne.Quotient
@@ -29,7 +33,7 @@ def batchTicks (T : Certificate p m J b) (a c : X → ℕ) (x : X) :=
   sourceTime p m s x + (sourceTime p m s x +
     Tile.price (Score.Column T.L) (ScoreRow p m) (rangeScore p m) a c x)
 
-theorem allowed (big : 400000000 ≤ digits p) :
+theorem allowed (big : 400000000000000000 ≤ digits p) :
     Fintype.card (Score.Column T.L) ≤ rangeScore p m ∧
       Fintype.card (ScoreRow p m) ≤ rangeScore p m :=
   ⟨(T.column_size big).trans (volume_mono _ (by decide)),score_size big m⟩
@@ -50,7 +54,7 @@ def numerator (V : T.scoreData) (a c : X → ℕ)
     (t : X → ℕ) (x : X) :=
   V.total (a x) (c x) (T.Active _) (D x) (P x) (frontClip p m _ (t x))
 
-theorem trial (big : 400000000 ≤ digits p)
+theorem trial (big : 400000000000000000 ≤ digits p)
     (w : Width B a) (l : Width B c) (n : NatFast B t)
     (h : Readable B p m (fun x => a x+c x) D) (k : FrontMap B p m (fun x => a x+c x) P)
     (gain : Access B (fun x => a x+c x) (fun x => Names.gain T.g (b*(a x+c x)))) :
@@ -71,7 +75,7 @@ theorem denominator (w : Width B s) :
     NatFast B (fun x => V.factor (s x)) :=
   ((w.capacity V.integral.u).mul (w.capacity V.integral.u)).mul (w.capacity V.scale)
 
-theorem divide_trial (big : 400000000 ≤ digits p)
+theorem divide_trial (big : 400000000000000000 ≤ digits p)
     (w : Width B a) (l : Width B c) (n : NatFast B t)
     (h : Readable B p m (fun x => a x+c x) D) (k : FrontMap B p m (fun x => a x+c x) P)
     (gain : Access B (fun x => a x+c x) (fun x => Names.gain T.g (b*(a x+c x)))) :
